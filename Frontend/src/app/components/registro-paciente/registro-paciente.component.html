@@ -1,0 +1,58 @@
+<div class="page-wrapper">
+  <div class="premium-card mx-auto" style="max-width: 600px;">
+    <h3 class="text-center fw-bold mb-4" style="color: #0a3d2e;">
+      <i class="fa-solid fa-user-pen me-2"></i> {{ esEdicion ? 'Editar Paciente' : 'Registro de Paciente' }}
+    </h3>
+    
+    <form (ngSubmit)="guardar()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold small"><i class="fa-solid fa-user me-1"></i> Nombre</label>
+          <input type="text" name="nombre" class="form-control-custom" [(ngModel)]="paciente.nombre" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold small"><i class="fa-solid fa-user-tag me-1"></i> Apellido</label>
+          <input type="text" name="apellido" class="form-control-custom" [(ngModel)]="paciente.apellido" required />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold small"><i class="fa-solid fa-id-card me-1"></i> DNI {{ esEdicion ? '(No editable)' : '' }}</label>
+        <input type="text" name="dni" class="form-control-custom" [disabled]="esEdicion" [(ngModel)]="paciente.dni" required />
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold small"><i class="fa-solid fa-phone me-1"></i> Teléfono</label>
+          <input type="tel" name="telefono" class="form-control-custom" [(ngModel)]="paciente.telefono" placeholder="Ej: 987654321" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold small"><i class="fa-solid fa-calendar-days me-1"></i> Fecha de Nacimiento</label>
+          <input type="date" name="fechaNacimiento" class="form-control-custom" [(ngModel)]="paciente.fechaNacimiento" required />
+        </div>
+      </div>
+
+      <hr class="my-4 border-light">
+
+      <div class="mb-3">
+        <label class="form-label fw-bold small"><i class="fa-solid fa-envelope me-1"></i> Correo Electrónico</label>
+        <input type="email" name="username" class="form-control-custom" [(ngModel)]="paciente.username" required placeholder="tu@email.com" />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-bold small"><i class="fa-solid fa-lock me-1"></i> Contraseña {{ esEdicion ? '(Opcional)' : '' }}</label>
+        <input type="password" name="password" class="form-control-custom" [(ngModel)]="paciente.password" [required]="!esEdicion" [placeholder]="esEdicion ? 'Dejar en blanco para no cambiar' : ''" />
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-premium w-100 py-3 fw-bold">
+          <i class="fa-solid fa-floppy-disk me-2"></i> {{ esEdicion ? 'Guardar Cambios' : 'Registrar Paciente' }}
+        </button>
+      </div>
+    </form>
+
+    <div *ngIf="mensaje" [ngClass]="{'alert-danger': esError, 'alert-success': !esError}" class="alert mt-3 text-center small py-2 rounded-pill border-0 shadow-sm">
+      <i class="fa-solid" [ngClass]="esError ? 'fa-triangle-exclamation' : 'fa-circle-check'"></i> {{ mensaje }}
+    </div>
+  </div>
+</div>
